@@ -4,7 +4,8 @@ ARG BWDC_VERSION=2026.11.0
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-      ca-certificates curl unzip gettext-base libatomic1 && \
+      ca-certificates curl unzip gettext-base libatomic1 \
+      dbus gnome-keyring libsecret-1-0 && \
     rm -rf /var/lib/apt/lists/*
 
 # Official bwdc CLI binary from Bitwarden GitHub releases

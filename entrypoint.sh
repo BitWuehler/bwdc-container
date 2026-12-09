@@ -1,6 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 
+# ── D-Bus Session starten (bwdc braucht Secret Service/Keyring) ──
+if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+  eval "$(dbus-launch --sh-syntax)"
+  export DBUS_SESSION_BUS_ADDRESS
+fi
+
 CONFIG_DIR="/home/bwdc/.config/Bitwarden Directory Connector"
 DATA_FILE="${CONFIG_DIR}/data.json"
 
