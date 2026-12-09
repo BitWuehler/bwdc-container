@@ -1,0 +1,45 @@
+{
+  "directoryType": 0,
+  "ldap": {
+    "ssl": false,
+    "startTls": false,
+    "port": ${LDAP_PORT},
+    "hostname": "${LDAP_HOST}",
+    "rootPath": "${LDAP_ROOT_PATH}",
+    "currentUser": false,
+    "ad": true,
+    "pagedSearch": false,
+    "username": "${LDAP_BIND_DN}"
+  },
+  "sync": {
+    "users": true,
+    "groups": true,
+    "interval": 5,
+    "removeDisabled": true,
+    "overwriteExisting": false,
+    "largeImport": false,
+    "memberAttribute": "member",
+    "creationDateAttribute": "whenCreated",
+    "revisionDateAttribute": "whenChanged",
+    "emailPrefixAttribute": null,
+    "useEmailPrefixSuffix": false,
+    "emailSuffix": null,
+    "userObjectClass": "person",
+    "groupObjectClass": "group",
+    "userEmailAttribute": "mail",
+    "groupNameAttribute": "name",
+    "userPath": "${LDAP_USER_PATH}",
+    "groupPath": "${LDAP_GROUP_PATH}",
+    "userFilter": "${LDAP_USER_FILTER}",
+    "groupFilter": "${LDAP_GROUP_FILTER}",
+    "inviteUsersAfterProvisioning": false
+  },
+  "environmentUrls": {
+    "base": null,
+    "api": null,
+    "identity": null,
+    "webVault": null,
+    "notifications": null,
+    "icons": null
+  }
+}
