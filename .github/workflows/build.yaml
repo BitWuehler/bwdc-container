@@ -33,9 +33,12 @@ jobs:
             echo "bwdc_version=${{ github.event.inputs.bwdc_version }}" >> "$GITHUB_OUTPUT"
             echo "tag=${{ github.event.inputs.bwdc_version }}" >> "$GITHUB_OUTPUT"
           else
-            # Extract version from git tag (v2026.11.0 → 2026.11.0)
+            # Extract version from git tag (v2026.11.0-2 → bwdc 2026.11.0, image tag 2026.11.0-2)
             TAG="${GITHUB_REF#refs/tags/v}"
-            echo "bwdc_version=${TAG}" >> "$GITHUB_OUTPUT"
+            # bwdc version = tag ohne Suffix (2026.11.0-2 → 2026.11.0)
+            BWDC_VER="${TAG%%-*}.${TAG#*-}" # fallback
+            BWDC_VER=$(echo "$TAG" | grep -oP '^\d+\.\d+\.\d+')
+            echo "bwdc_version=${BWDC_VER}" >> "$GITHUB_OUTPUT"
             echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           fi
 
