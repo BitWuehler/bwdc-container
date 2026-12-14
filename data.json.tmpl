@@ -1,15 +1,17 @@
 {
   "directoryType": 0,
-  "ldap": {
+  "directoryLdap": {
     "ssl": false,
     "startTls": false,
+    "sslAllowUnauthorized": false,
     "port": ${LDAP_PORT},
     "hostname": "${LDAP_HOST}",
     "rootPath": "${LDAP_ROOT_PATH}",
     "currentUser": false,
     "ad": true,
-    "pagedSearch": false,
-    "username": "${LDAP_BIND_DN}"
+    "pagedSearch": true,
+    "username": "${LDAP_BIND_DN}",
+    "password": "${LDAP_BIND_PASSWORD}"
   },
   "sync": {
     "users": true,
